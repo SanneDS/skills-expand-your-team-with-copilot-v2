@@ -7,6 +7,7 @@ A super simple website application that allows students to view and sign up for 
 - View all available extracurricular activities
 - Sign up for activities
 - Filter activities by difficulty
+- Switch between light and dark mode using the button at the top right
 
 Activities may include an optional `difficulty` field: `Beginner`,
 `Intermediate`, or `Advanced`. Leave it out for activities suitable for all
