@@ -1,0 +1,33 @@
+name: Suggest a website improvement
+description: Request a change to how the website looks or works.
+title: "Website improvement: "
+body:
+  - type: markdown
+    attributes:
+      value: "Please describe one improvement. Do not include student names, email addresses, passwords, or other private information."
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is difficult or missing?
+      description: Tell us who is affected, where on the website, and why the current experience does not meet their needs.
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What would you like to change?
+      description: Describe your idea and give an example of how someone would use it.
+    validations:
+      required: true
+  - type: textarea
+    id: success
+    attributes:
+      label: How will you know this is right?
+      description: List what students or teachers should see and be able to do when the improvement is complete.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Other details or limits
+      description: Include helpful examples, suggestions, related issues, or things that must not change.

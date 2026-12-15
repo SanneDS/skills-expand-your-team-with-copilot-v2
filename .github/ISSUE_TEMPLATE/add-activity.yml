@@ -1,0 +1,48 @@
+name: Add an activity
+description: Request a new activity on the school website.
+title: "Add activity: "
+body:
+  - type: markdown
+    attributes:
+      value: "Please describe one activity. Do not include student names, email addresses, passwords, or other private information."
+  - type: input
+    id: activity-name
+    attributes:
+      label: Activity name
+      placeholder: Chess Club
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description for the website
+      description: What should students know about this activity?
+    validations:
+      required: true
+  - type: input
+    id: schedule
+    attributes:
+      label: Days and times
+      placeholder: Mondays and Fridays, 3:15 PM to 4:45 PM
+    validations:
+      required: true
+  - type: input
+    id: capacity
+    attributes:
+      label: Maximum number of students
+      placeholder: "12"
+    validations:
+      required: true
+  - type: textarea
+    id: success
+    attributes:
+      label: How will you know this is right?
+      description: Describe what students and teachers should see and be able to do. Include any category or difficulty if needed.
+      placeholder: The activity appears in the list and students can be signed up for it.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Other details or limits
+      description: Include any helpful examples, suggestions, related issues, or things that must not change.
