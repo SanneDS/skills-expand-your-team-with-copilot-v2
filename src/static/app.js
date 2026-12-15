@@ -36,6 +36,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const searchButton = document.getElementById("search-button");
   const categoryFilters = document.querySelectorAll(".category-filter");
   const difficultyFilter = document.getElementById("difficulty-filter");
+  const groupBy = document.getElementById("group-by");
   const dayFilters = document.querySelectorAll(".day-filter");
   const timeFilters = document.querySelectorAll(".time-filter");
 
@@ -500,9 +501,23 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // Display filtered activities
-    Object.entries(filteredActivities).forEach(([name, details]) => {
-      renderActivityCard(name, details);
-    });
+    const entries = Object.entries(filteredActivities);
+    if (groupBy.value === "category") {
+      Object.entries(activityTypes).forEach(([type, typeInfo]) => {
+        const group = entries.filter(([name, details]) =>
+          getActivityType(name, details.description) === type
+        );
+        if (group.length === 0) return;
+
+        const heading = document.createElement("h3");
+        heading.className = "activity-group-heading";
+        heading.textContent = typeInfo.label;
+        activitiesList.appendChild(heading);
+        group.forEach(([name, details]) => renderActivityCard(name, details));
+      });
+    } else {
+      entries.forEach(([name, details]) => renderActivityCard(name, details));
+    }
   }
 
   // Function to render a single activity card
@@ -661,6 +676,8 @@ document.addEventListener("DOMContentLoaded", () => {
     currentDifficulty = difficultyFilter.value;
     displayFilteredActivities();
   });
+
+  groupBy.addEventListener("change", displayFilteredActivities);
 
   // Add event listeners to day filter buttons
   dayFilters.forEach((button) => {
