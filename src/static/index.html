@@ -11,6 +11,10 @@
       <h1>Mergington High School</h1>
       <h2>Extracurricular Activities</h2>
       <div id="user-controls">
+        <div class="view-toggle" role="group" aria-label="Activity view">
+          <button id="card-view-button" type="button" aria-pressed="true">Cards</button>
+          <button id="calendar-view-button" type="button" aria-pressed="false">Calendar</button>
+        </div>
         <button id="theme-toggle" class="icon-button" type="button" aria-pressed="false">
           Dark mode
         </button>
@@ -117,7 +121,7 @@
 
           <!-- Activities Content -->
           <div class="activities-content">
-            <div class="filter-container">
+            <div id="group-by-container" class="filter-container">
               <label class="filter-label" for="group-by">Group by:</label>
               <select id="group-by">
                 <option value="">None</option>
@@ -128,6 +132,7 @@
               <!-- Activities will be loaded here -->
               <p>Loading activities...</p>
             </div>
+            <div id="calendar-view" class="hidden"></div>
             <div id="message" class="hidden message"></div>
           </div>
         </div>
