@@ -1,0 +1,34 @@
+name: Report a website problem
+description: Tell us when something on the website is not working as expected.
+title: "Website problem: "
+body:
+  - type: markdown
+    attributes:
+      value: "Please describe one problem. Do not include student names, email addresses, passwords, or other private information."
+  - type: textarea
+    id: problem
+    attributes:
+      label: What went wrong?
+      description: Tell us where on the website the problem happened and who was affected.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we see the problem?
+      description: List the steps you took, using an example without real student information.
+      placeholder: "For example: Open the activity list, then choose a filter."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should happen instead?
+      description: Describe the result you expect so we can check the fix.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Other details or limits
+      description: Include the device and browser, a screenshot without private information, related issues, or any ideas for a fix.

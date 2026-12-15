@@ -1,0 +1,47 @@
+name: Change or remove an activity
+description: Request changes to an existing activity or ask for it to be removed.
+title: "Change activity: "
+body:
+  - type: markdown
+    attributes:
+      value: "Please describe one activity. Do not include student names, email addresses, passwords, or other private information."
+  - type: input
+    id: activity-name
+    attributes:
+      label: Current activity name
+      placeholder: Chess Club
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What needs to change and why?
+      description: Tell us what is wrong or out of date, or why the activity should be removed.
+    validations:
+      required: true
+  - type: textarea
+    id: changes
+    attributes:
+      label: What should happen instead?
+      description: Give the exact new details, such as the name, description, days, times, or maximum number of students. Say which details should stay the same.
+    validations:
+      required: true
+  - type: textarea
+    id: signups
+    attributes:
+      label: What should happen to existing sign-ups?
+      description: For example, keep them, or explain what should happen when an activity is removed or its capacity is reduced.
+    validations:
+      required: true
+  - type: textarea
+    id: success
+    attributes:
+      label: How will you know this is right?
+      description: Describe what students and teachers should see and be able to do after the change.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Other details or limits
+      description: Include any helpful examples, suggestions, related issues, or things that must not change.
