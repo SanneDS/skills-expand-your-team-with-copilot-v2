@@ -24,6 +24,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // DOM elements
   const activitiesList = document.getElementById("activities-list");
+  const calendarView = document.getElementById("calendar-view");
+  const cardViewButton = document.getElementById("card-view-button");
+  const calendarViewButton = document.getElementById("calendar-view-button");
+  function setView(view) {
+    activitiesList.classList.toggle("hidden", view !== "cards");
+    calendarView.classList.toggle("hidden", view !== "calendar");
+    cardViewButton.setAttribute("aria-pressed", String(view === "cards"));
+    calendarViewButton.setAttribute("aria-pressed", String(view === "calendar"));
+  }
+
+  cardViewButton.addEventListener("click", () => setView("cards"));
+  calendarViewButton.addEventListener("click", () => setView("calendar"));
   const messageDiv = document.getElementById("message");
   const registrationModal = document.getElementById("registration-modal");
   const modalActivityName = document.getElementById("modal-activity-name");
@@ -282,6 +294,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // Show loading skeletons
   function showLoadingSkeletons() {
     activitiesList.innerHTML = "";
+    calendarView.textContent = "Loading activities...";
 
     // Create more skeleton cards to fill the screen since they're smaller now
     for (let i = 0; i < 9; i++) {
@@ -430,6 +443,7 @@ document.addEventListener("DOMContentLoaded", () => {
     } catch (error) {
       activitiesList.innerHTML =
         "<p>Failed to load activities. Please try again later.</p>";
+      calendarView.textContent = "Failed to load activities. Please try again later.";
       console.error("Error fetching activities:", error);
     }
   }
@@ -496,6 +510,7 @@ document.addEventListener("DOMContentLoaded", () => {
           <p>Try adjusting your search or filter criteria</p>
         </div>
       `;
+      calendarView.innerHTML = activitiesList.innerHTML;
       return;
     }
 
@@ -503,10 +518,136 @@ document.addEventListener("DOMContentLoaded", () => {
     Object.entries(filteredActivities).forEach(([name, details]) => {
       renderActivityCard(name, details);
     });
+    renderCalendar(filteredActivities);
+  }
+
+  function renderCalendar(activities) {
+    const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+    const eventsByDay = days.map(() => []);
+    const unscheduled = [];
+    const minutes = (time) => {
+      if (!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(time || "")) return null;
+      const [hours, mins] = time.split(":").map(Number);
+      return hours * 60 + mins;
+    };
+
+    Object.entries(activities).forEach(([name, details]) => {
+      const schedule = details.schedule_details || {};
+      const start = minutes(schedule.start_time);
+      const end = minutes(schedule.end_time);
+      const activityDays = Array.isArray(schedule.days) ? schedule.days : [];
+      const validDays = days.filter((day) => activityDays.includes(day));
+      if (start === null || validDays.length === 0 || (end !== null && end <= start)) {
+        unscheduled.push([name, details]);
+        return;
+      }
+
+      validDays.forEach((day) => {
+        if (currentDay && currentDay !== day) return;
+        if (currentTimeRange === "weekend" && !timeRanges.weekend.days.includes(day)) return;
+        eventsByDay[days.indexOf(day)].push({
+          name, details, start, end: end === null ? Math.min(start + 30, 1440) : end,
+          endUnknown: end === null,
+        });
+      });
+    });
+
+    const events = eventsByDay.flat();
+    const firstHour = events.length ? Math.floor(Math.min(...events.map((event) => event.start)) / 60) : 6;
+    const lastHour = events.length ? Math.ceil(Math.max(...events.map((event) => event.end)) / 60) : 18;
+    const hourHeight = 80;
+    const gridHeight = (lastHour - firstHour) * hourHeight;
+    calendarView.innerHTML = "";
+    const scroll = document.createElement("div");
+    scroll.className = "calendar-scroll";
+    const grid = document.createElement("div");
+    grid.className = "calendar-grid";
+    scroll.appendChild(grid);
+    calendarView.appendChild(scroll);
+
+    const corner = document.createElement("div");
+    corner.className = "calendar-heading";
+    corner.textContent = "Time";
+    grid.appendChild(corner);
+    days.forEach((day) => {
+      const heading = document.createElement("div");
+      heading.className = "calendar-heading";
+      heading.textContent = day;
+      grid.appendChild(heading);
+    });
+
+    const timeColumn = document.createElement("div");
+    timeColumn.className = "calendar-times";
+    timeColumn.style.height = `${gridHeight}px`;
+    for (let hour = firstHour; hour < lastHour; hour++) {
+      const label = document.createElement("div");
+      label.className = "calendar-time";
+      label.style.top = `${(hour - firstHour) * hourHeight}px`;
+      label.textContent = `${hour % 12 || 12} ${hour < 12 ? "AM" : "PM"}`;
+      timeColumn.appendChild(label);
+    }
+    grid.appendChild(timeColumn);
+
+    const detailsPanel = document.createElement("div");
+    detailsPanel.className = "calendar-details";
+    eventsByDay.forEach((dayEvents) => {
+      const column = document.createElement("div");
+      column.className = "calendar-day";
+      column.style.height = `${gridHeight}px`;
+      grid.appendChild(column);
+      dayEvents.sort((a, b) => a.start - b.start || a.end - b.end);
+
+      // Events connected by overlaps share the same number of columns.
+      for (let i = 0; i < dayEvents.length;) {
+        let groupEnd = dayEvents[i].end;
+        let j = i + 1;
+        while (j < dayEvents.length && dayEvents[j].start < groupEnd) {
+          groupEnd = Math.max(groupEnd, dayEvents[j].end);
+          j++;
+        }
+        const lanes = [];
+        const group = dayEvents.slice(i, j);
+        group.forEach((event) => {
+          let lane = lanes.findIndex((end) => end <= event.start);
+          if (lane === -1) lane = lanes.length;
+          lanes[lane] = event.end;
+          event.lane = lane;
+        });
+        group.forEach((event) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "calendar-event";
+          button.style.top = `${(event.start / 60 - firstHour) * hourHeight}px`;
+          button.style.height = `${(event.end - event.start) / 60 * hourHeight}px`;
+          button.style.left = `${event.lane / lanes.length * 100}%`;
+          button.style.width = `${100 / lanes.length}%`;
+          button.textContent = `${event.name} (${event.details.participants.length}/${event.details.max_participants})`;
+          button.title = `${event.name}\n${event.details.description}\n${formatSchedule(event.details)}${event.endUnknown ? "\nEnd time not specified" : ""}\n${event.details.participants.length} of ${event.details.max_participants} enrolled\nSelect for full details`;
+          button.addEventListener("click", () => {
+            detailsPanel.innerHTML = "";
+            renderActivityCard(event.name, event.details, detailsPanel);
+            detailsPanel.scrollIntoView({ block: "nearest" });
+          });
+          column.appendChild(button);
+        });
+        i = j;
+      }
+    });
+    calendarView.appendChild(detailsPanel);
+
+    if (unscheduled.length) {
+      const heading = document.createElement("h3");
+      heading.textContent = "Activities without a usable schedule";
+      calendarView.appendChild(heading);
+      const list = document.createElement("div");
+      list.className = "calendar-unscheduled";
+      unscheduled.forEach(([name, details]) => renderActivityCard(name, details, list));
+      calendarView.appendChild(list);
+    }
   }
 
   // Function to render a single activity card
-  function renderActivityCard(name, details) {
+  function renderActivityCard(name, details, container = activitiesList) {
     const activityCard = document.createElement("div");
     activityCard.className = "activity-card";
 
@@ -629,7 +770,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
 
-    activitiesList.appendChild(activityCard);
+    container.appendChild(activityCard);
   }
 
   // Event listeners for search and filter

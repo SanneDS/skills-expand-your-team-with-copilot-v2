@@ -132,6 +132,95 @@ section h3 {
 
 .activities-content {
   flex: 1;
+  min-width: 0;
+}
+
+.view-toggle {
+  display: flex;
+  gap: 2px;
+}
+
+.view-toggle button {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.view-toggle button[aria-pressed="true"] {
+  background-color: white;
+  color: var(--primary);
+}
+
+.calendar-scroll {
+  overflow-x: auto;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: 58px repeat(7, minmax(110px, 1fr));
+  min-width: 828px;
+}
+
+.calendar-heading {
+  padding: 8px 2px;
+  text-align: center;
+  font-weight: bold;
+  border-bottom: 1px solid var(--border);
+}
+
+.calendar-times,
+.calendar-day {
+  position: relative;
+}
+
+.calendar-time {
+  position: absolute;
+  right: 6px;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.calendar-day {
+  border-left: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--border-light) 0,
+    var(--border-light) 1px,
+    transparent 1px,
+    transparent 80px
+  );
+}
+
+.calendar-day:last-child {
+  border-right: 1px solid var(--border);
+}
+
+.calendar-event {
+  position: absolute;
+  overflow: hidden;
+  border: 1px solid var(--surface);
+  border-radius: 4px;
+  padding: 3px;
+  text-align: left;
+  font-size: 0.75rem;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.calendar-event:hover,
+.calendar-event:focus-visible {
+  background-color: var(--primary-light);
+  z-index: 1;
+}
+
+.calendar-details:not(:empty),
+.calendar-unscheduled {
+  margin-top: 15px;
+}
+
+.calendar-unscheduled {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 15px;
 }
 
 /* Desktop layout */
@@ -638,9 +727,11 @@ footer {
 @media (max-width: 767px) {
   #user-controls {
     position: static;
-    align-self: flex-end;
+    align-self: center;
     order: -1;
     margin: 0 10px 8px;
+    flex-wrap: wrap;
+    justify-content: center;
   }
 }
 
