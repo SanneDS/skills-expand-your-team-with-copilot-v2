@@ -7,9 +7,26 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
+    <svg class="branch-background" aria-hidden="true" focusable="false" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+      <g>
+        <path d="M80 0 V800 M80 230 C80 310 230 310 230 390 V800 M80 560 C80 480 360 480 360 400 V0" />
+        <path d="M1120 0 V800 M1120 180 C1120 260 970 260 970 340 V800 M1120 620 C1120 540 840 540 840 460 V0" />
+        <circle cx="80" cy="230" r="7" />
+        <circle cx="230" cy="390" r="7" />
+        <circle cx="360" cy="400" r="7" />
+        <circle cx="1120" cy="180" r="7" />
+        <circle cx="970" cy="340" r="7" />
+        <circle cx="840" cy="460" r="7" />
+      </g>
+    </svg>
     <header>
       <h1>Mergington High School</h1>
       <h2>Extracurricular Activities</h2>
+      <div class="mascots" aria-label="School mascots from the GitHub Octodex">
+        <img src="https://octodex.github.com/images/labtocat.png" alt="Labtocat" />
+        <img src="https://octodex.github.com/images/yaktocat.png" alt="Yaktocat" />
+        <img src="https://octodex.github.com/images/poptocat.png" alt="Poptocat" />
+      </div>
       <div id="user-controls">
         <div class="view-toggle" role="group" aria-label="Activity view">
           <button id="card-view-button" type="button" aria-pressed="true">Cards</button>

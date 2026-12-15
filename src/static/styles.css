@@ -1,21 +1,22 @@
 /* Color palette */
 :root {
   /* Primary colors */
-  --primary: #1a237e;
-  --primary-light: #534bae;
-  --primary-dark: #000051;
+  --primary: #315d0b;
+  --primary-light: #3e7010;
+  --primary-dark: #254807;
   --primary-text: #ffffff;
   --heading-color: var(--primary);
 
   /* Secondary colors */
-  --secondary: #ff6f00;
-  --secondary-light: #ffa040;
-  --secondary-dark: #c43e00;
+  --secondary: #3e7010;
+  --secondary-light: #b7e65a;
+  --secondary-dark: #315d0b;
   --secondary-text: #ffffff;
 
   /* Neutral colors */
-  --background: #f5f5f5;
+  --background: #f7fbef;
   --surface: #ffffff;
+  --section-background: rgba(255, 255, 255, 0.94);
   --text-primary: #333333;
   --text-secondary: #666666;
   --border: #e0e0e0;
@@ -35,14 +36,15 @@
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --background: #12151c;
-  --surface: #202630;
+  --background: #151c12;
+  --surface: #222c1e;
+  --section-background: rgba(34, 44, 30, 0.94);
   --text-primary: #f0f2f5;
   --text-secondary: #c3cad4;
   --border: #46505e;
   --border-light: #343d49;
   --border-focus: #7d8a9b;
-  --heading-color: #b7c4ff;
+  --heading-color: #c2ec79;
 }
 
 * {
@@ -61,14 +63,45 @@ body {
   padding: 12px;
   background-color: var(--background);
   font-size: 0.9rem;
+  isolation: isolate;
+}
+
+.branch-background {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  fill: var(--background);
+  stroke: #8bc634;
+  stroke-width: 3;
+  opacity: 0.45;
+}
+
+.branch-background path {
+  stroke-dasharray: 14 12;
+  animation: branch-flow 24s linear infinite;
+}
+
+@keyframes branch-flow {
+  to {
+    stroke-dashoffset: -104;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .branch-background path {
+    animation: none;
+  }
 }
 
 header {
   text-align: center;
   padding: 12px 0;
   margin-bottom: 15px;
-  background-color: var(--primary);
-  color: var(--primary-text);
+  background-color: #b7e65a;
+  color: #254807;
   border-radius: 5px;
   box-shadow: 0 3px 6px rgba(0, 0, 0, 0.16);
   position: relative;
@@ -86,6 +119,21 @@ header h2 {
   font-size: 1.2rem;
 }
 
+.mascots {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.mascots img {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  background: white;
+  border-radius: 50%;
+}
+
 main {
   display: flex;
   flex-wrap: wrap;
@@ -93,7 +141,7 @@ main {
 }
 
 section {
-  background-color: var(--surface);
+  background-color: var(--section-background);
   padding: 15px;
   border-radius: 5px;
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
@@ -141,7 +189,7 @@ section h3 {
 }
 
 .view-toggle button {
-  background-color: rgba(255, 255, 255, 0.2);
+  background-color: var(--primary);
 }
 
 .view-toggle button[aria-pressed="true"] {
@@ -307,8 +355,8 @@ section h3 {
   position: absolute;
   top: 8px;
   right: 8px;
-  background: #e8eaf6;
-  color: #3949ab;
+  background: #eaf5d9;
+  color: #315d0b;
   font-size: 0.65rem;
   font-weight: bold;
   padding: 2px 6px;
@@ -388,7 +436,7 @@ section h3 {
   width: 100%;
   font-weight: bold;
   border-radius: 20px;
-  box-shadow: 0 2px 4px rgba(255, 111, 0, 0.2);
+  box-shadow: 0 2px 4px rgba(49, 93, 11, 0.2);
   transition: all 0.3s ease;
   display: flex;
   justify-content: center;
@@ -609,7 +657,7 @@ footer {
 .search-box input:focus {
   outline: none;
   border-color: var(--primary-light);
-  box-shadow: 0 0 0 2px rgba(83, 75, 174, 0.1);
+  box-shadow: 0 0 0 2px rgba(62, 112, 16, 0.2);
 }
 
 .search-box button {
@@ -743,7 +791,7 @@ footer {
 }
 
 #theme-toggle:focus-visible {
-  outline: 2px solid white;
+  outline: 2px solid var(--primary-dark);
   outline-offset: 2px;
 }
 
@@ -772,7 +820,7 @@ footer {
   display: flex;
   align-items: center;
   gap: 5px;
-  background-color: rgba(255, 255, 255, 0.2);
+  background-color: var(--primary);
   border-radius: 20px;
   padding: 4px 12px;
   font-size: 0.85rem;
@@ -780,7 +828,7 @@ footer {
 }
 
 .icon-button:hover {
-  background-color: rgba(255, 255, 255, 0.3);
+  background-color: var(--primary-dark);
 }
 
 .user-icon {
@@ -789,11 +837,11 @@ footer {
 
 #logout-button {
   padding: 3px 10px;
-  background-color: rgba(255, 255, 255, 0.2);
+  background-color: var(--primary);
   font-size: 0.8rem;
   border-radius: 20px;
 }
 
 #logout-button:hover {
-  background-color: rgba(255, 255, 255, 0.3);
+  background-color: var(--primary-dark);
 }
