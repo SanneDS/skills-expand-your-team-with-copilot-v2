@@ -20,8 +20,10 @@ The project requires the following Python packages:
 
 - FastAPI - Modern web framework for building APIs
 - Uvicorn - ASGI server implementation for running the FastAPI application
+- PyMongo - MongoDB database driver
+- Argon2 packages - Password hashing
 
-These dependencies will be installed when you run `pip install -r src/requirements.txt`
+These dependencies will be installed when you run `pip install -r src/requirements.txt`. The application also requires MongoDB running on `localhost:27017`; the development container installs and starts it automatically.
 
 ## Debugging
 
@@ -59,10 +61,16 @@ These dependencies will be installed when you run `pip install -r src/requiremen
 
 ### API Endpoints
 
-| Method | Endpoint                                                          | Description                                                         |
-| ------ | ----------------------------------------------------------------- | ------------------------------------------------------------------- |
-| GET    | `/activities`                                                     | Get all activities with their details and current participant count |
-| POST   | `/activities/{activity_name}/signup?email=student@mergington.edu` | Sign up for an activity                                             |
+| Method | Endpoint                          | Description                                                     |
+| ------ | --------------------------------- | --------------------------------------------------------------- |
+| GET    | `/activities`                     | Get activities; optionally filter by `day`, `start_time`, or `end_time` |
+| GET    | `/activities/days`                | Get days with scheduled activities                              |
+| POST   | `/activities/{activity_name}/signup` | Register a student using `email` and `teacher_username` query parameters |
+| POST   | `/activities/{activity_name}/unregister` | Remove a student using the same query parameters            |
+| POST   | `/auth/login`                     | Log in with `username` and `password` query parameters          |
+| GET    | `/auth/check-session`             | Look up a teacher using a `username` query parameter            |
+
+See the [source README](../src/README.md) for the current teacher login limitation.
 
 > [!IMPORTANT]
-> All data is stored in memory, which means data will be reset when the server restarts.
+> Activity and teacher data are stored in MongoDB and persist across application restarts.

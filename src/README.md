@@ -1,19 +1,39 @@
 # Mergington High School Activities
 
-A super simple website application that allows students to view and sign up for extracurricular activities.
+A website for browsing extracurricular activities at Mergington High School.
 
 ## Features
 
-- View all available extracurricular activities
-- Sign up for activities
-- Filter activities by difficulty
-- Group filtered activities by category
-- Switch between light and dark mode using the button at the top right
+- Browse activities as cards or in a calendar
+- Search activities and filter by category, difficulty, day, or time
+- Group activities by category in the card view
+- Switch between light and dark mode
+- Use the teacher login to access student registration and removal controls
 
 Activities may include an optional `difficulty` field: `Beginner`,
 `Intermediate`, or `Advanced`. Leave it out for activities suitable for all
 levels. In the difficulty filter, "All levels" shows only these activities;
 "Any difficulty" shows activities regardless of level.
+
+**Known limitation:** Newly initialized teacher accounts cannot currently log
+in because their stored passwords use a different format from the one checked
+by the login endpoint. This prevents using the registration controls with
+those accounts.
+
+## Running the website
+
+The application needs Python and a MongoDB server running on `localhost:27017`.
+The development container installs and starts MongoDB automatically. From the
+repository root, install the dependencies and start the website:
+
+```bash
+pip install -r src/requirements.txt
+python -m uvicorn src.app:app --host 0.0.0.0 --port 8000
+```
+
+Open [http://localhost:8000](http://localhost:8000). Activity and teacher data
+are stored in MongoDB and persist across application restarts. Sample data is
+added when the corresponding collections are empty.
 
 ## Development Guide
 
