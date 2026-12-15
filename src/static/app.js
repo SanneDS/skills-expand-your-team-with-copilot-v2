@@ -558,6 +558,12 @@ document.addEventListener("DOMContentLoaded", () => {
     const hourHeight = 80;
     const gridHeight = (lastHour - firstHour) * hourHeight;
     calendarView.innerHTML = "";
+    if (events.some((event) => event.endUnknown)) {
+      const notice = document.createElement("p");
+      notice.className = "calendar-notice";
+      notice.textContent = "Activities without an end time are shown as 30 minutes.";
+      calendarView.appendChild(notice);
+    }
     const scroll = document.createElement("div");
     scroll.className = "calendar-scroll";
     const grid = document.createElement("div");
@@ -622,7 +628,7 @@ document.addEventListener("DOMContentLoaded", () => {
           button.style.left = `${event.lane / lanes.length * 100}%`;
           button.style.width = `${100 / lanes.length}%`;
           button.textContent = `${event.name} (${event.details.participants.length}/${event.details.max_participants})`;
-          button.title = `${event.name}\n${event.details.description}\n${formatSchedule(event.details)}${event.endUnknown ? "\nEnd time not specified" : ""}\n${event.details.participants.length} of ${event.details.max_participants} enrolled\nSelect for full details`;
+          button.title = `${event.name}\n${event.details.description}\n${formatSchedule(event.details)}${event.endUnknown ? "\nEnd time not specified" : ""}${event.details.difficulty ? `\nDifficulty: ${event.details.difficulty}` : ""}\n${event.details.participants.length} of ${event.details.max_participants} enrolled\nParticipants: ${event.details.participants.join(", ") || "None"}\nSelect for full details`;
           button.addEventListener("click", () => {
             detailsPanel.innerHTML = "";
             renderActivityCard(event.name, event.details, detailsPanel);

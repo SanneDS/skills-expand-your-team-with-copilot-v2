@@ -153,6 +153,12 @@ section h3 {
   overflow-x: auto;
 }
 
+.calendar-notice {
+  margin-bottom: 8px;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+}
+
 .calendar-grid {
   display: grid;
   grid-template-columns: 58px repeat(7, minmax(110px, 1fr));
@@ -716,22 +722,19 @@ footer {
 
 /* User controls in header */
 #user-controls {
-  position: absolute;
-  top: 10px;
-  right: 15px;
   display: flex;
   align-items: center;
   gap: 8px;
+  align-self: flex-end;
+  order: -1;
+  margin: 0 10px 8px;
+  flex-wrap: wrap;
+  justify-content: center;
 }
 
 @media (max-width: 767px) {
   #user-controls {
-    position: static;
     align-self: center;
-    order: -1;
-    margin: 0 10px 8px;
-    flex-wrap: wrap;
-    justify-content: center;
   }
 }
 
